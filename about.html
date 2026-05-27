@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - Empress Thrift</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+
+    <style>
+        /* GLOBAL */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        * {
+            transition: all 0.3s ease;
+        }
+
+        /* NAVBAR */
+        .custom-navbar {
+            background-color: black;
+            padding: 20px 40px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            animation: dropDown 0.8s ease;
+        }
+
+        .navbar-brand {
+            font-size: 2rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .brand-green {
+            color: #046307;
+        }
+
+        .brand-white {
+            color: white;
+        }
+
+        .nav-link {
+            color: white !important;
+            margin-left: 20px;
+        }
+
+        .nav-link:hover {
+            color: #a8b59a !important;
+        }
+
+        /* HERO SECTION */
+        .about-hero {
+            background-color: #0b0b0b;
+            color: white;
+            padding: 90px 20px;
+            text-align: center;
+        }
+
+        .about-hero h1 {
+            font-size: 3rem;
+            font-weight: bold;
+            animation: fadeUp 1s ease forwards;
+            opacity: 0;
+        }
+
+        .about-hero p {
+            margin-top: 10px;
+            font-size: 1.2rem;
+            opacity: 0;
+            animation: fadeUp 1.2s ease forwards;
+        }
+
+        .about-hero span {
+            color: #046307;
+        }
+
+        /* CONTENT */
+        .about-content {
+            padding: 60px 20px;
+        }
+
+        .about-card {
+            background: #111;
+            color: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            height: 100%;
+            opacity: 0;
+            animation: fadeUp 1.4s ease forwards;
+        }
+
+        .about-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+        }
+
+        .about-card h3 {
+            color: #046307;
+        }
+
+        /* FOOTER */
+        footer {
+            background: black;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+        }
+
+        /* BUTTON STYLE (if you add later) */
+        .btn-success {
+            background-color: #046307;
+            border: none;
+            transition: all 0.3s ease;
+        }
+
+        .btn-success:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 15px rgba(4, 99, 7, 0.6);
+        }
+
+        /* ANIMATIONS */
+        @keyframes fadeUp {
+            from {
+                transform: translateY(30px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes dropDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-dark navbar-expand-lg custom-navbar">
+        <div class="container-fluid">
+
+            <a class="navbar-brand" href="index.html">
+                <span class="brand-green">Empress</span>
+                <span class="brand-white">Thrift</span>
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+                <div class="navbar-nav ms-auto">
+                    <a class="nav-link" href="index.html">Home</a>
+                    <a class="nav-link active" href="about.html">About Us</a>
+                    <a class="nav-link" href="shop.html">Shop</a>
+                    <a class="nav-link" href="contact.html">Contact Us</a>
+                </div>
+            </div>
+
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="about-hero">
+        <h1>About <span>Empress Thrift</span></h1>
+        <p>Luxury thrift pieces curated for confidence, style, and elegance.</p>
+    </section>
+
+    <!-- CONTENT -->
+    <section class="about-content container">
+        <div class="row g-4">
+
+            <div class="col-md-4">
+                <div class="about-card">
+                    <h3>Who We Are</h3>
+                    <p>
+                        Empress Thrift is a fashion brand dedicated to bringing you affordable luxury thrift pieces.
+                        We believe style should be expressive, bold, and accessible.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="about-card">
+                    <h3>Our Mission</h3>
+                    <p>
+                        To redefine thrift fashion in Kenya by offering curated, high-quality outfits that make you
+                        stand out without breaking the bank.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="about-card">
+                    <h3>Why Choose Us</h3>
+                    <p>
+                        Every piece is hand-selected for quality, style, and uniqueness. We focus on elegance,
+                        confidence, and sustainability.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2026 Empress Thrift | Designed with style ✨</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>

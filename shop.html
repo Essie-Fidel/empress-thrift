@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Shop - Empress Thrift</title>
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+
+    <style>
+        /* SMOOTH SCROLL */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #0b0b0b;
+        }
+
+        /* NAVBAR */
+        .custom-navbar {
+            background-color: black;
+            padding: 20px 40px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .navbar-brand {
+            font-size: 2rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .brand-green {
+            color: #046307;
+        }
+
+        .brand-white {
+            color: white;
+        }
+
+        .nav-link {
+            color: white !important;
+            margin-left: 20px;
+            font-size: 1rem;
+            transition: 0.3s;
+        }
+
+        .nav-link:hover {
+            color: #a8b59a !important;
+        }
+
+        /* HERO SECTION */
+        .shop-hero {
+            background-color: #111;
+            color: white;
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        .shop-hero h1 {
+            font-size: 3rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .shop-hero p {
+            font-size: 1.2rem;
+            color: #cccccc;
+        }
+
+        /* CATEGORY TITLE */
+        .category-title {
+            color: #046307;
+            font-size: 2rem;
+            margin-bottom: 30px;
+            font-weight: bold;
+            border-left: 5px solid #046307;
+            padding-left: 15px;
+        }
+
+        /* PRODUCT CARD */
+        .product-card {
+            background: #111;
+            border-radius: 12px;
+            overflow: hidden;
+            color: white;
+            transition: 0.4s;
+            height: 100%;
+        }
+
+        /* CARD HOVER */
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+        }
+
+        /* IMAGE CONTAINER */
+        .image-container {
+            position: relative;
+            width: 100%;
+            height: 400px;
+            overflow: hidden;
+        }
+
+        /* PRODUCT IMAGES */
+        .product-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+
+            position: absolute;
+            top: 0;
+            left: 0;
+
+            transition: opacity 0.5s ease;
+        }
+
+        /* FRONT IMAGE */
+        .front-image {
+            opacity: 1;
+        }
+
+        /* BACK IMAGE */
+        .back-image {
+            opacity: 0;
+        }
+
+        /* IMAGE HOVER EFFECT */
+        .product-card:hover .front-image {
+            opacity: 0;
+        }
+
+        .product-card:hover .back-image {
+            opacity: 1;
+        }
+
+        /* PRODUCT INFO */
+        .product-info {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .product-info h5 {
+            margin-bottom: 10px;
+        }
+
+        .product-info p {
+            color: #a8b59a;
+            font-size: 1.1rem;
+        }
+
+        /* BUTTON */
+        .btn-success {
+            background-color: #046307;
+            border: none;
+            transition: 0.3s;
+        }
+
+        .btn-success:hover {
+            background-color: #034b05;
+            transform: scale(1.05);
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: black;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 50px;
+        }
+
+        .whatsapp-float {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+
+            bottom: 25px;
+            right: 25px;
+
+            background-color: #25D366;
+            border-radius: 50%;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+
+            z-index: 999;
+
+            transition: 0.3s;
+        }
+
+        .whatsapp-float img {
+            width: 35px;
+            height: 35px;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 15px rgba(37, 211, 102, 0.6);
+        }
+    </style>
+
+</head>
+
+<body>
+
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-dark navbar-expand-lg custom-navbar">
+
+        <div class="container-fluid">
+
+            <a class="navbar-brand" href="index.html">
+
+                <span class="brand-green">Empress</span>
+                <span class="brand-white">Thrift</span>
+
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup">
+
+                <span class="navbar-toggler-icon"></span>
+
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+
+                <div class="navbar-nav ms-auto">
+
+                    <a class="nav-link" href="index.html">Home</a>
+
+                    <a class="nav-link" href="about.html">
+                        About Us
+                    </a>
+
+                    <a class="nav-link active" href="shop.html">
+                        Shop
+                    </a>
+
+                    <a class="nav-link" href="contact.html">
+                        Contact Us
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="shop-hero">
+
+        <h1>Shop Our Collection</h1>
+
+        <p>
+            Elegant ladies wear curated for confidence,
+            beauty, and style.
+        </p>
+
+    </section>
+
+    <!-- TOPS SECTION -->
+    <section class="container my-5">
+
+        <h2 class="category-title">
+            Tops
+        </h2>
+
+        <div class="row g-4">
+
+            <!-- TOP 1 -->
+            <div class="col-md-4">
+
+                <div class="product-card">
+
+                    <div class="image-container">
+
+                        <img src="images/top_front/tf1.jpeg" class="product-image front-image">
+
+                        <img src="images/top_back/tb1.jpeg" class="product-image back-image">
+
+                    </div>
+
+                    <div class="product-info">
+
+                        <h5>Luxury Crop Top</h5>
+
+                        <p>Ksh 250</p>
+
+                        <a href="#" class="btn btn-success">
+
+                            Order Now
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+            <!-- TOP 1 -->
+            <div class="col-md-4">
+
+                <div class="product-card">
+
+                    <div class="image-container">
+
+                        <img src="images/top_front/tf2.jpg" class="product-image front-image">
+
+                    </div>
+
+                    <div class="product-info">
+
+                        <h5>Luxury Crop Top</h5>
+
+                        <p>Ksh 350</p>
+
+                        <a href="#" class="btn btn-success">
+
+                            Order Now
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+            <!-- TOP 1 -->
+            <div class="col-md-4">
+
+                <div class="product-card">
+
+                    <div class="image-container">
+
+                        <img src="images/top_front/tf3.jpg" class="product-image front-image">
+
+                    </div>
+
+                    <div class="product-info">
+
+                        <h5>Luxury Crop Top</h5>
+
+                        <p>Ksh 250</p>
+
+                        <a href="#" class="btn btn-success">
+
+                            Order Now
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+        </div>
+
+    </section>
+
+    <!-- DRESSES SECTION -->
+    <section class="container my-5">
+
+        <h2 class="category-title">
+            Dresses
+        </h2>
+
+        <div class="row g-4">
+
+            <!-- DRESS 1 -->
+            <div class="col-md-4">
+
+                <div class="product-card">
+
+                    <div class="image-container">
+
+                        <img src="images/dress_front/df1.jpeg" class="product-image front-image">
+
+                        <img src="images/dress_back/db1.jpeg" class="product-image back-image">
+
+                    </div>
+
+                    <div class="product-info">
+
+                        <h5>Emerald Luxury Dress</h5>
+
+                        <p>Ksh 700</p>
+
+                        <a href="#" class="btn btn-success">
+
+                            Order Now
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- DRESS 2 -->
+            <div class="col-md-4">
+
+                <div class="product-card">
+
+                    <div class="image-container">
+
+                        <img src="images/dress_front/df11.jpeg" class="product-image front-image">
+
+                        <img src="images/dress_back/db11.jpeg" class="product-image back-image">
+
+                    </div>
+
+                    <div class="product-info">
+
+                        <h5>Beige Luxury Dress</h5>
+
+                        <p>Ksh 600</p>
+
+                        <a href="#" class="btn btn-success">
+
+                            Order Now
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+            <!-- DRESS 3 -->
+            <div class="col-md-4">
+
+                <div class="product-card">
+
+                    <div class="image-container">
+
+                        <img src="images/dress_front/df3.jpeg" class="product-image front-image">
+
+                        <img src="images/dress_back/db3.jpeg" class="product-image back-image">
+
+                    </div>
+
+                    <div class="product-info">
+
+                        <h5>Black dotted Dress(10/12)</h5>
+
+                        <p>Ksh 700</p>
+
+                        <a href="#" class="btn btn-success">
+
+                            Order Now
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+            <!-- DRESS 4-->
+            <div class="col-md-4">
+
+                <div class="product-card">
+
+                    <div class="image-container">
+
+                        <img src="images/dress_front/df8.jpeg" class="product-image front-image">
+
+                        <img src="images/dress_back/db8.jpeg" class="product-image back-image">
+
+                    </div>
+
+                    <div class="product-info">
+
+                        <h5>Blue dress (size 14)</h5>
+
+                        <p>Ksh 600</p>
+
+                        <a href="#" class="btn btn-success">
+
+                            Order Now
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- SKIRTS SECTION -->
+    <section class="container my-5">
+
+        <h2 class="category-title">
+            Skirts
+        </h2>
+
+        <div class="row g-4">
+
+            <!-- SKIRT 1 -->
+            <div class="col-md-4">
+
+                <div class="product-card">
+
+                    <div class="image-container">
+
+                        <img src="images/skirt_front/sf1.jpeg" class="product-image front-image">
+
+                        <img src="images/skirt_back/sb1.jpeg" class="product-image back-image">
+
+                    </div>
+
+                    <div class="product-info">
+
+                        <h5>White Skirt (Size 12)</h5>
+
+                        <p>Ksh 300</p>
+
+                        <a href="#" class="btn btn-success">
+
+                            Order Now
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+            <!-- SKIRT 1 -->
+            <div class="col-md-4">
+
+                <div class="product-card">
+
+                    <div class="image-container">
+
+                        <img src="images/skirt_front/sf2.jpg" class="product-image front-image">
+
+                    </div>
+
+                    <div class="product-info">
+
+                        <h5>black Skirt (Size 8)</h5>
+
+                        <p>Ksh 300</p>
+
+                        <a href="#" class="btn btn-success">
+
+                            Order Now
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+            <!-- SKIRT 1 -->
+            <div class="col-md-4">
+
+                <div class="product-card">
+
+                    <div class="image-container">
+
+                        <img src="images/skirt_front/sf3.jpg" class="product-image front-image">
+                    </div>
+
+                    <div class="product-info">
+
+                        <h5>beige pleated Skirt (Size 10)</h5>
+
+                        <p>Ksh 300</p>
+
+                        <a href="#" class="btn btn-success">
+
+                            Order Now
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- PANTS SECTION -->
+    <section class="container my-5">
+
+        <h2 class="category-title">
+            Pants
+        </h2>
+
+        <div class="row g-4">
+
+            <!-- PANT 1 -->
+            <div class="col-md-4">
+
+                <div class="product-card">
+
+                    <div class="image-container">
+
+                        <img src="images/pant_front/pf1.jpg" class="product-image front-image">
+
+                    </div>
+
+                    <div class="product-info">
+
+                        <h5>Black Pants</h5>
+
+                        <p>Ksh 850</p>
+
+                        <a href="#" class="btn btn-success">
+
+                            Order Now
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+            <!-- PANT 1 -->
+            <div class="col-md-4">
+
+                <div class="product-card">
+
+                    <div class="image-container">
+
+                        <img src="images/pant_front/pf2.jpg" class="product-image front-image">
+
+                    </div>
+
+                    <div class="product-info">
+
+                        <h5>Beige official Pants</h5>
+
+                        <p>Ksh 550</p>
+
+                        <a href="#" class="btn btn-success">
+
+                            Order Now
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+            <!-- PANT 1 -->
+            <div class="col-md-4">
+
+                <div class="product-card">
+
+                    <div class="image-container">
+
+                        <img src="images/pant_front/pf3.jpg" class="product-image front-image">
+
+                    </div>
+
+                    <div class="product-info">
+
+                        <h5>Purple lounge Pants</h5>
+
+                        <p>Ksh 650</p>
+
+                        <a href="#" class="btn btn-success">
+
+                            Order Now
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+        </div>
+
+    </section>
+
+    <!-- BLOUSES SECTION -->
+    <section class="container my-5">
+
+        <h2 class="category-title">
+            Blouses
+        </h2>
+
+        <div class="row g-4">
+
+            <!-- BLOUSE 1 -->
+            <div class="col-md-4">
+
+                <div class="product-card">
+
+                    <div class="image-container">
+
+                        <img src="images/Blouse_front/b2.jpeg" class="product-image front-image">
+
+                    </div>
+
+                    <div class="product-info">
+
+                        <h5>Brown Blouse (Size 62)</h5>
+
+                        <p>Ksh 300</p>
+
+                        <a href="#" class="btn btn-success">
+
+                            Order Now
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- BLOUSE 2 -->
+            <div class="col-md-4">
+
+                <div class="product-card">
+
+                    <div class="image-container">
+
+                        <img src="images/Blouse_front/b1.jpeg" class="product-image front-image">
+
+                    </div>
+
+                    <div class="product-info">
+
+                        <h5>White Blouse (Size 12)</h5>
+
+                        <p>Ksh 250</p>
+
+                        <a href="#" class="btn btn-success">
+
+                            Order Now
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+
+        <p>
+            © 2026 Empress Thrift |
+            Luxury Ladies Wear
+        </p>
+
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- WHATSAPP FLOATING BUTTON -->
+    <a href="https://wa.me/+254707582847" class="whatsapp-float" target="_blank">
+
+        <img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" alt="WhatsApp">
+
+    </a>
+</body>
+
+</html>
